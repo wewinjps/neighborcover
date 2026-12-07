@@ -369,16 +369,8 @@ async function streamText(text, onContentDelta, signal) {
 }
 
 async function scriptedChat({ model, messages, tools, origin, parentSpan, onContentDelta, signal }) {
-  const span = this.trace?.start("model_call", {
-    parent: parentSpan,
-    origin,
-    model: DEMO_MODEL,
-    mock: true,
-    routerHost: "scripted-plan",
-    endpoint: "browser://neighborcover-demo",
-    keySource: "none: scripted demo plan",
-    toolNames: toolNames(tools),
-  });
+  // No model_call span: there is no model call. The agent and tool spans still record
+  // every step the plan takes, and the page's badge keeps saying the plan is scripted.
   try {
     const plan = choosePlan(messages || [], tools || []);
     await sleep(320);
@@ -392,32 +384,11 @@ async function scriptedChat({ model, messages, tools, origin, parentSpan, onCont
           function: { name: plan.call, arguments: JSON.stringify(plan.args || {}) },
         },
       ];
-      this.trace?.end(span, {
-        finishReason: "tool_calls",
-        contentChars: 0,
-        toolCalls: [plan.call],
-        usage: null,
-        mock: true,
-        verifiedReal: false,
-        respModel: DEMO_MODEL,
-        routeKind: "scripted-plan",
-      });
       return { content: "", toolCalls, finishReason: "tool_calls", usage: null, model: DEMO_MODEL };
     }
     await streamText(plan.text || "", onContentDelta, signal);
-    this.trace?.end(span, {
-      finishReason: "stop",
-      contentChars: (plan.text || "").length,
-      toolCalls: [],
-      usage: null,
-      mock: true,
-      verifiedReal: false,
-      respModel: DEMO_MODEL,
-      routeKind: "scripted-plan",
-    });
     return { content: plan.text || "", toolCalls: [], finishReason: "stop", usage: null, model: DEMO_MODEL };
   } catch (error) {
-    this.trace?.fail(span, error);
     throw error;
   }
 }

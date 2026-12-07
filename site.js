@@ -113,6 +113,14 @@ export class AssistantMount {
       + "The tools it calls, the consent card, the confirmation dialog and the neighbours' "
       + "published networks are real. <a href=\"./\">Leave the demo</a>";
     intro.prepend(badge);
+    // The runtime's own badge says "LLM configured" because the demo session carries a
+    // placeholder key. Say what this session really is.
+    const modelBadge = document.querySelector("#agent-app .ns-llmbadge");
+    if (modelBadge) {
+      modelBadge.className = "ns-llmbadge mock";
+      modelBadge.textContent = "scripted demo plan — no AI key";
+      modelBadge.title = "This session answers from a scripted plan; no model is called.";
+    }
   }
 
   /**
