@@ -238,3 +238,5 @@ table.spec td:last-child { font-size: 12px; color: var(--muted); }
 .fail { color: #a12a1f; }
 .check .what { flex: 1 1 auto; }
 .check .what small { display: block; color: var(--muted); }
+
+.demo-start[hidden] { display: none; }
