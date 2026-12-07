@@ -6,6 +6,7 @@
 import { App } from "./script.js";
 import { SiteActions } from "./site-actions.js";
 import { ChatFollow } from "./chat-follow.js";
+import { DEMO_KEY, demoRequested, installScriptedModel } from "./demo-model.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -48,11 +49,17 @@ export class AssistantMount {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
+      // ?demo=1 runs a scripted model, so the page can be shown with no AI key. Only the
+      // model's answers are scripted: every tool call it asks for runs the real agent
+      // loop, this site's actions, the consent card and the neighbours' own networks.
+      const demo = demoRequested();
+      if (demo) installScriptedModel();
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+        byokKey: demo ? DEMO_KEY : undefined,
       });
       AssistantMount.engine = booted.engine;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
@@ -63,11 +70,14 @@ export class AssistantMount {
       ChatFollow.start(document.querySelector("#agent-app"));
       // Without a key the chat cannot answer yet. This is the same test as the
       // runtime's "API key required" badge in runtime/ui.js.
-      const needsKey = !booted.engine.mockLLM
+      const needsKey = !demo && !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+      status.textContent = demo
+        ? "Guided demo running: the model's answers are a scripted plan, and every tool call it makes is real. No AI key is used."
+        : needsKey
+          ? "Assistant needs your AI provider key. Add it in AI model settings below."
+          : "Assistant connected to this page.";
+      if (demo) AssistantMount.markDemo();
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -78,6 +88,22 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Say on screen, next to the chat, that this session's model answers are scripted.
+   * Without the note a scripted conversation would look like a model at work.
+   */
+  static markDemo() {
+    const intro = document.querySelector("#assistant .assistant-intro");
+    if (!intro || intro.querySelector(".demo-badge")) return;
+    const badge = document.createElement("p");
+    badge.className = "demo-badge";
+    badge.innerHTML =
+      "<strong>Demo model.</strong> These replies come from a scripted plan, not an LLM. "
+      + "The tools it calls, the consent card, the confirmation dialog and the neighbours' "
+      + "published networks are real. <a href=\"./\">Leave the demo</a>";
+    intro.prepend(badge);
   }
 
   /**
