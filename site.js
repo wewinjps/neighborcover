@@ -101,7 +101,11 @@ export class AssistantMount {
    */
   static markDemo() {
     const intro = document.querySelector("#assistant .assistant-intro");
-    if (!intro || intro.querySelector(".demo-badge")) return;
+    if (!intro) return;
+    // The way into the demo is not needed once it is running.
+    const starter = intro.querySelector(".demo-start");
+    if (starter) starter.hidden = true;
+    if (intro.querySelector(".demo-badge")) return;
     const badge = document.createElement("p");
     badge.className = "demo-badge";
     badge.innerHTML =
