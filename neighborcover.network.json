@@ -18,8 +18,8 @@
     "version": 1
   },
   "link_labels": {
-    "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/miso/miso_and_co": "Miso & Co. Bakery",
-    "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/haneul/haneul_pharmacy": "Haneul Pharmacy"
+    "https://raw.githack.com/wewinjps/neighborcover/main/peer/miso/miso_and_co": "Miso & Co. Bakery",
+    "https://raw.githack.com/wewinjps/neighborcover/main/peer/haneul/haneul_pharmacy": "Haneul Pharmacy"
   },
   "commondefs": {
     "replacement_strings": {
@@ -69,10 +69,10 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant ask a neighbouring shop's own agent network whether it can cover a shift. Your answer goes to that assistant, not to the manager.\n{grounding_rules}\nHow to work:\n- Ask gh_wewinjps_neighborcover_main_peer_miso_miso_and_co for Miso & Co. Bakery, and gh_wewinjps_neighborcover_main_peer_haneul_haneul_pharmacy for Haneul Pharmacy. Each is another shop's own website, and its assistant reads that shop's published availability. Name the shop in your answer.\n- In one request give the date, the exact uncovered hours and the role, and ask what it costs and on what conditions. Never send a staff name, a customer name, a phone number or anything else about a person.\n- For each neighbour that answered, return its name, the staff label it gave, its hourly rate in won, its quote id, whether the window is free, and any condition. If it says it cannot cover, say so and why.\n- Return short plain text with the facts and any missing detail. Do not ask the manager questions yourself: where the rules above say to ask the visitor, say it in your answer.\n{partner_rules}\n",
+      "instructions": "\nYou help the {site_name} assistant ask a neighbouring shop's own agent network whether it can cover a shift. Your answer goes to that assistant, not to the manager.\n{grounding_rules}\nHow to work:\n- Ask wewinjps_neighborcover_main_peer_miso_miso_and_co for Miso & Co. Bakery, and wewinjps_neighborcover_main_peer_haneul_haneul_pharmacy for Haneul Pharmacy. Each is another shop's own website, and its assistant reads that shop's published availability. Name the shop in your answer.\n- In one request give the date, the exact uncovered hours and the role, and ask what it costs and on what conditions. Never send a staff name, a customer name, a phone number or anything else about a person.\n- For each neighbour that answered, return its name, the staff label it gave, its hourly rate in won, its quote id, whether the window is free, and any condition. If it says it cannot cover, say so and why.\n- Return short plain text with the facts and any missing detail. Do not ask the manager questions yourself: where the rules above say to ask the visitor, say it in your answer.\n{partner_rules}\n",
       "tools": [
-        "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/miso/miso_and_co",
-        "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/haneul/haneul_pharmacy"
+        "https://raw.githack.com/wewinjps/neighborcover/main/peer/miso/miso_and_co",
+        "https://raw.githack.com/wewinjps/neighborcover/main/peer/haneul/haneul_pharmacy"
       ]
     }
   ]

@@ -62,6 +62,11 @@ export class AssistantMount {
         byokKey: demo ? DEMO_KEY : undefined,
       });
       AssistantMount.engine = booted.engine;
+      if (demo) {
+        // The runtime calls its own router "mock" for a scripted session; tell it so, or
+        // the status badge reports a peer routing error instead of a demo.
+        booted.engine.mockLLM = true;
+      }
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

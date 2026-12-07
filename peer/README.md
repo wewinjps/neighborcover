@@ -9,8 +9,8 @@ an entry for the Open Agentic Web Challenge. Each folder is its own agent site w
 
 | Shop | Network URL | What it lends |
 | --- | --- | --- |
-| Miso & Co. Bakery | `https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/miso/miso_and_co` | counter & coffee, trays & stock |
-| Haneul Pharmacy | `https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/haneul/haneul_pharmacy` | counter & till |
+| Miso & Co. Bakery | `https://raw.githack.com/wewinjps/neighborcover/main/peer/miso/miso_and_co` | counter & coffee, trays & stock |
+| Haneul Pharmacy | `https://raw.githack.com/wewinjps/neighborcover/main/peer/haneul/haneul_pharmacy` | counter & till |
 
 Served through jsDelivr so they are a **different origin** from the caller on GitHub Pages,
 which is what makes the consent card and the cross-origin CORS check real. In a real

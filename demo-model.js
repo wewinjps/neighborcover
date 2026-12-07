@@ -221,13 +221,20 @@ function planTop(messages, tools) {
   const user = lastUserText(messages);
   const names = new Set(done.map((message) => message.name));
   const available = new Set((tools || []).map((tool) => tool?.function?.name));
-  const brokerMessage = lastToolMessage(messages, "neighbor_broker");
-  const quotes = brokerMessage ? quoteBlocks(peerAnswer(brokerMessage.content)) : [];
+  const brokerMessage = lastToolMessage(turn, "neighbor_broker");
+  const quotes = brokerMessage ? quoteBlocks(peerAnswer(brokerMessage.content)) : quotesFromHistory(messages);
   const gap = pickGap(messages);
+  const wantsRecord = /record|confirm|book it|go ahead/i.test(user) && quotes.length > 0;
+  const wantsAsk = /ask|neighbour|neighbor|cover|compare|quote|cost|who/i.test(user);
 
-  if (!done.length) {
-    if (/record|cancel/i.test(user) && quotes.length && gap && available.has("website_record_cover_request")) {
-      if (/cancel/i.test(user)) return { call: "website_cancel_cover_request", args: { request_id: "REQ-001" } };
+  // A turn that needs the board reads it first, exactly as the instructions ask: a
+  // request is always checked against a fresh read of this turn.
+  if (!names.has("website_get_store_state") && (wantsRecord || wantsAsk) && available.has("website_get_store_state")) {
+    return { call: "website_get_store_state", args: {} };
+  }
+
+  if (names.has("website_get_store_state") && !names.has("neighbor_broker") && !names.has("website_record_cover_request")) {
+    if (wantsRecord && gap && available.has("website_record_cover_request")) {
       const cheapest = [...quotes].sort((a, b) => a.rate_krw - b.rate_krw)[0];
       return {
         call: "website_record_cover_request",
@@ -240,7 +247,7 @@ function planTop(messages, tools) {
         },
       };
     }
-    if (/ask|neighbour|neighbor|cover|compare|quote|cost/i.test(user) && gap && available.has("neighbor_broker")) {
+    if (wantsAsk && gap && available.has("neighbor_broker") && !names.has("website_record_cover_request")) {
       return {
         call: "neighbor_broker",
         args: {
@@ -248,13 +255,48 @@ function planTop(messages, tools) {
         },
       };
     }
-    if (available.has("website_get_store_state")) return { call: "website_get_store_state", args: {} };
   }
 
-  if (names.has("website_get_store_state") && !names.has("neighbor_broker")) {
+  if (names.has("website_record_cover_request")) {
+    const message = lastToolMessage(turn, "website_record_cover_request");
+    const payload = resultJson(message ? message.content : "");
+    const refused = (deepFind(payload, (node) => node.ok === false) || {}).reason;
+    if (refused) return { text: `The board refused that request: ${refused}` };
+    const request = deepFind(payload, (node) => node.ok === true && node.request && typeof node.request === "object")?.request
+      || deepFind(payload, (node) => typeof node.id === "string" && /^REQ-/.test(node.id))
+      || {};
+    const receipt = deepFind(payload, (node) => typeof node.receipt === "string")?.receipt || "";
+    return {
+      text: [
+        `Recorded **${request.id || "the request"}**${receipt ? ` (receipt \`${receipt}\`)` : ""} on your board${request.quote_id ? ` against quote \`${request.quote_id}\`` : ""}.`,
+        "",
+        "That is a request, not a booking: the gap stays open here until the neighbour's own shop confirms the hold on its site.",
+      ].join("\n"),
+    };
+  }
+
+  if (names.has("neighbor_broker") && quotes.length) {
+    const cheapest = [...quotes].sort((a, b) => a.rate_krw - b.rate_krw)[0];
+    const rows = quotes.map(
+      (quote) => `| ${quote.shop} | ${quote.label} | ${won(quote.rate_krw)}/h | \`${quote.quote_id}\` |`,
+    );
+    return {
+      text: [
+        "Both neighbours' own agents answered. Neither of them can book anyone — each says who is published as free, and what it costs.",
+        "",
+        "| Shop | Staff label | Rate | Quote |",
+        "| --- | --- | --- | --- |",
+        ...rows,
+        "",
+        `${cheapest.shop} is the cheaper quote at ${won(cheapest.rate_krw)} an hour, inside your band. Say **record it** and I will put the request on the board — the neighbour's own shop still confirms the hold on its site.`,
+      ].join("\n"),
+    };
+  }
+
+  if (names.has("website_get_store_state")) {
     const gaps = readGaps(messages) || [];
     const lines = gaps.map(
-      (item) => `- **${item.day} ${item.date}**, ${item.gap_from}–${item.gap_to} (${item.role_label || item.role}) — ${item.reason || "uncovered"}`,
+      (item) => `- **${item.day}**, ${item.gap_from}–${item.gap_to} (${item.role_label || item.role}) — ${item.reason || "uncovered"}`,
     );
     return {
       text: [
@@ -267,44 +309,37 @@ function planTop(messages, tools) {
     };
   }
 
-  if (names.has("neighbor_broker") && quotes.length) {
-    const cheapest = [...quotes].sort((a, b) => a.rate_krw - b.rate_krw)[0];
-    const rows = quotes.map(
-      (quote) => `| ${quote.shop} | ${quote.label} | ${won(quote.rate_krw)}/h | \`${quote.quote_id}\` |`,
-    );
-    return {
-      text: [
-        "Both neighbours' own agents answered. Neither of them can book anyone — they say who is published as free, and what it costs.",
-        "",
-        "| Shop | Staff label | Rate | Quote |",
-        "| --- | --- | --- | --- |",
-        ...rows,
-        "",
-        `${cheapest.shop} is the cheaper quote at ${won(cheapest.rate_krw)} an hour, inside your ${gap ? gap.rate_band || "₩12,000–₩22,000" : ""} band. Say **record it** and I will put the request on the board — the neighbour's own shop still confirms the hold on its site.`,
-      ].join("\n"),
-    };
-  }
-
-  if (names.has("website_record_cover_request")) {
-    const message = lastToolMessage(turn, "website_record_cover_request");
-    const payload = resultJson(message ? message.content : "");
-    const refused = (deepFind(payload, (node) => node.ok === false) || {}).reason;
-    if (refused) return { text: `The board refused that request: ${refused}` };
-    const request = deepFind(payload, (node) => typeof node.request_id === "string") || {};
-    return {
-      text: [
-        `Recorded **${request.request_id || "the request"}** on your board${request.quote_id ? ` against quote \`${request.quote_id}\`` : ""}.`,
-        "",
-        "That is a request, not a booking: the gap stays open here until the neighbour's own shop confirms the hold on its site.",
-      ].join("\n"),
-    };
-  }
-
   const lastTool = done[done.length - 1];
   if (lastTool && String(lastTool.content).startsWith("The user declined")) {
     return { text: "Understood — no contact with that shop. Nothing was sent." };
   }
+  if (!done.length && available.has("website_get_store_state")) {
+    return { call: "website_get_store_state", args: {} };
+  }
   return { text: "I read the page and the neighbours' published networks. Ask me where you are short, or which neighbour can cover a gap." };
+}
+
+/** Quote rows the assistant itself printed in an earlier turn (the board keeps no copy). */
+function quotesFromHistory(messages) {
+  const found = [];
+  for (const message of messages) {
+    const text = textOf(message.content);
+    if (!text) continue;
+    const rows = text.match(/\|\s*(Miso & Co\. Bakery|Haneul Pharmacy)\s*\|\s*([^|]+?)\s*\|\s*₩?([\d,]+)\s*\/h\s*\|\s*`?([A-Za-z0-9-]+)`?\s*\|/g) || [];
+    for (const row of rows) {
+      const parts = row.split("|").map((part) => part.trim());
+      const shop = parts[1];
+      if (found.some((quote) => quote.quote_id === parts[4])) continue;
+      found.push({
+        neighbor_id: /miso/i.test(shop) ? "miso" : "haneul",
+        shop,
+        label: parts[2],
+        rate_krw: Number(parts[3].replace(/[₩,\/h\s]/g, "")),
+        quote_id: parts[4].replace(/`/g, ""),
+      });
+    }
+  }
+  return found;
 }
 
 /* ── the scripted client ────────────────────────────────────────────────────── */

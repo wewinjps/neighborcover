@@ -27,12 +27,12 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://cdn.jsdelivr.net"
+    "https://raw.githack.com"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the two neighbour networks on cdn.jsdelivr.net, after the manager agrees, plus this page's own actions."
+    "note": "Calls only the two neighbour networks on raw.githack.com, after the manager agrees, plus this page's own actions."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

@@ -7,7 +7,13 @@ NeighborCover is an entry for the [Open Agentic Web Challenge](https://cognizant
 - **Live site:** https://wewinjps.github.io/neighborcover/
 - **Inspector tool:** https://wewinjps.github.io/neighborcover/inspector.html
 - **Published network:** `https://wewinjps.github.io/neighborcover/neighborcover`
-- **Peer shops:** `…/neighborcover@main/peer/miso/miso_and_co` and `…/neighborcover@main/peer/haneul/haneul_pharmacy` (served from jsDelivr, a second origin)
+- **Peer shops:** `https://raw.githack.com/wewinjps/neighborcover/main/peer/miso/miso_and_co` and `…/peer/haneul/haneul_pharmacy` (served from raw.githack.com, a second origin)
+
+**No key? Press “Try the guided demo”.** The page runs the whole loop with a scripted
+model plan instead of an LLM: the plan only chooses which tool to call, and every call it
+chooses runs for real — this site's actions, the confirmation dialog, the consent card, and
+both neighbours' published networks fetched from their own origin. The page says so on
+screen, and the demo is never used when a key is present.
 
 ---
 
@@ -80,7 +86,7 @@ Browser (the manager's)
 └───────────────────────────────────────────────┼─────────────────────┘
                                                 │ CORS GET (public files)
                           ┌─────────────────────┴─────────────────────┐
-                          │  Neighbour sites (jsDelivr, second origin)│
+                          │ Neighbour sites (raw.githack, 2nd origin) │
                           │  miso_and_co        haneul_pharmacy       │
                           │  manifest + network + links + bridge      │
                           │  bridge action: get_availability (read)   │
@@ -115,7 +121,7 @@ Peer action: `get_availability` (read) on each neighbour, shared through its
 | §3.1 Parse/validate, agent loop, site actions, bounds | `runtime/`, `site-actions.js`, `max_steps: 14` |
 | §3.2 Peer loading by exact network name, consent | `neighbor_broker` + `allowed_peers` + `link_labels` |
 | §3.3 Minimum public files with CORS | `agent-manifest.json`, `neighborcover.network.json`, `links.json`, `agent-mcp.json`, `.well-known/` |
-| §3.4 Browser origin requirements | GitHub Pages + jsDelivr send `Access-Control-Allow-Origin` |
+| §3.4 Browser origin requirements | GitHub Pages + raw.githack send `Access-Control-Allow-Origin` |
 | §4 Pluggable inference, BYOK | `llm_router` (Otari hosted) and the settings panel for any OpenAI-compatible router |
 | §5 Private context by exception; fail closed | no `sly_data`; every refusal returns `{ok:false, reason}`; peers get only the request text |
 | §6 Interoperability checks | Inspector tool + the tests below |
@@ -190,8 +196,11 @@ tests/                      node tests
   that shop on its own site. This is deliberate — it keeps commitment with the shop that
   owns the person — and it is also the profile's MVP boundary for cross-site writes.
 - **Same host for both peers.** In this demonstration both neighbour networks are served
-  from one static host (jsDelivr). A real deployment gives each shop its own domain; the
-  protocol is unchanged.
+  from one static host (raw.githack.com) that is a different origin from this page. It has
+  to serve HTML with the right content type, because a caller runs the neighbour's action
+  bridge in a hidden frame on the neighbour's origin; a CDN that serves `.html` as
+  `text/plain` (jsDelivr does) cannot host a bridge. A real deployment gives each shop its
+  own domain; the protocol is unchanged.
 - **No shared history.** A peer gets only the request text: no chat history, no private
   context.
 
