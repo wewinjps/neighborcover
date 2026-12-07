@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "neighborcover"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

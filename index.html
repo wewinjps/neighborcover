@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="NeighborCover on Haebom Mart: a shop's own website whose agent asks neighbouring shops' own websites to cover a shift, with the manager in control and no marketplace in the middle.">
+    <title>NeighborCover · Haebom Mart</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#board">Skip to the board</a>
+    <header class="site-head">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NeighborCover <small>on Haebom Mart</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#board">The board</a>
+        <a href="#neighbors">Neighbours</a>
+        <a href="#requests">Requests</a>
+        <a href="#assistant">Ask</a>
+        <a href="inspector.html">Inspector</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Open Agentic Web Challenge · Cognizant × NANDA × Mozilla Otari</p>
+        <h1>Thursday's gap,<br>filled by a neighbour —<br><em>not a marketplace.</em></h1>
+        <p class="lede">
+          Small shops lose a shift and post it to a platform that owns the relationship, the
+          data and the fee. NeighborCover does the opposite: every shop keeps its own website,
+          its own data and its own agent. One shop's agent asks another shop's agent, in the
+          manager's browser, and the manager still confirms.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#assistant">Ask the shop's agent</a>
+          <a class="button ghost" href="#how">How the two sites talk</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Published network</dt><dd class="mono">neighborcover</dd></div>
+          <div><dt>Peer origins</dt><dd class="mono">cdn.jsdelivr.net</dd></div>
+          <div><dt>Inference</dt><dd>bring your own key</dd></div>
+          <div><dt>Data</dt><dd>sample shop data</dd></div>
+        </dl>
+      </section>
+
+      <p class="demo-note" role="note">
+        <strong>Demonstration.</strong> Haebom Mart, its staff and the two neighbour shops are
+        sample data. Nothing here contacts a real shop, sends a message or moves money. The
+        agent network, the page actions and the second site are real and run in your browser.
+      </p>
+
+      <section id="board" class="panel" aria-labelledby="board-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="board-heading">This week's board</h2>
+            <p class="muted">Seven days from today, built from the visitor's own clock. One evening gap, one uncovered delivery.</p>
+          </div>
+          <p class="mono small">source: <code>website_get_store_state</code></p>
+        </div>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <div class="table-wrap">
+          <table class="board">
+            <thead>
+              <tr><th>Day</th><th>Hours</th><th>Role</th><th>Staff / gap</th><th>State</th></tr>
+            </thead>
+            <tbody id="board-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="neighbors" class="panel" aria-labelledby="neighbors-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="neighbors-heading">Two neighbours, two networks</h2>
+            <p class="muted">
+              Each card is a separate site with its own <code>agent-manifest.json</code>. This
+              page holds no copy of their data: the agent fetches their published network and
+              runs it here, on your key, after you allow the contact.
+            </p>
+          </div>
+        </div>
+        <div id="neighbor-list" class="neighbor-list"></div>
+        <div class="wire">
+          <h3>What crosses the wire</h3>
+          <div class="wire-grid">
+            <div>
+              <h4>Sent to the neighbour</h4>
+              <ul>
+                <li>The date, the hours and the role</li>
+                <li>That's it — no staff name, no customer, no phone number</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Returned by the neighbour</h4>
+              <ul>
+                <li>A staff label, an hourly rate and a quote id</li>
+                <li>Whether the window is free, from their own published data</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Kept on this shop only</h4>
+              <ul>
+                <li>Who works here, their hours and their reasons</li>
+                <li>The request you record, and its receipt</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="panel" aria-labelledby="how-heading">
+        <h2 id="how-heading">How the two sites talk</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Publish, don't register</h3>
+            <p>
+              Each shop publishes <code>agent-manifest.json</code> and a resolved
+              <code>.network.json</code> on any HTTPS host. No registry, no central index, no
+              server-side agent runtime.
+            </p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Ask, with consent</h3>
+            <p>
+              The manager's agent names the neighbour by its network URL. The browser shows
+              the origin and the request first. Only after Allow does it fetch that site's
+              manifest, network definition and <code>links.json</code>.
+            </p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Run in the caller's browser</h3>
+            <p>
+              The neighbour's graph runs here, on the manager's router and key, under this
+              site's execution limits. Its own action bridge answers from the neighbour's
+              origin — the caller never reaches the neighbour's private data.
+            </p>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <h3>Confirm, then record</h3>
+            <p>
+              The manager confirms the terms in this page's own dialog. The request and its
+              receipt stay on this board. The neighbour's shop confirms the hold on its own
+              site: neither agent can commit the other.
+            </p>
+          </li>
+        </ol>
+        <div class="conformance">
+          <h3>Conformance at a glance</h3>
+          <table class="spec">
+            <thead><tr><th>MVP profile 0.3</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr><td>§2 Portable network (Neuro SAN data model)</td><td class="mono">neighborcover.hocon → .network.json</td></tr>
+              <tr><td>§3.1 Browser execution, site actions, bounds</td><td class="mono">runtime/ + site-actions.js</td></tr>
+              <tr><td>§3.2 Peer network loading with consent</td><td class="mono">neighbor_broker → cdn.jsdelivr.net</td></tr>
+              <tr><td>§3.3 Minimum public files</td><td class="mono">manifest · network · links.json</td></tr>
+              <tr><td>§4 Pluggable inference (BYOK)</td><td class="mono">⚙ AI model settings</td></tr>
+              <tr><td>§5 Private context by exception, fail closed</td><td class="mono">no sly_data; refusals as data</td></tr>
+            </tbody>
+          </table>
+          <p class="muted small">
+            The <a href="inspector.html">Agentic Web Inspector</a> on this site fetches any
+            published site and checks these files in your browser. It is a separate tool,
+            shared for the community.
+          </p>
+        </div>
+      </section>
+
+      <section id="requests" class="panel" aria-labelledby="requests-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="requests-heading">Recorded requests</h2>
+            <p class="muted">What this shop has asked for. Each one has a receipt the neighbour can quote back.</p>
+          </div>
+        </div>
+        <p id="request-empty" class="muted">Nothing yet. Ask what can cover the Thursday gap.</p>
+        <div class="table-wrap">
+          <table class="board" id="request-table" hidden>
+            <thead>
+              <tr><th>Request</th><th>Day</th><th>Gap</th><th>Neighbour</th><th>Rate</th><th>Receipt</th><th>State</th><th></th></tr>
+            </thead>
+            <tbody id="request-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-intro">
+          <h2 id="assistant-heading">Ask Haebom Mart</h2>
+          <p>
+            Ask where you are short, which neighbour can cover it and what it costs. The agent
+            reads this board, asks a neighbour's agent after you allow it, and records a
+            request only when you confirm.
+          </p>
+          <p class="assistant-note">
+            Your messages and the page data the agent reads go to the LLM provider you choose
+            below. The neighbour's agent runs in this browser on the same key; their site never
+            receives it.
+          </p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the board directly.</p>
+        </div>
+        <div id="agent-app" class="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div>
+        <strong>NeighborCover</strong> · Haebom Studio · an entry for the Open Agentic Web Challenge
+      </div>
+      <div class="mono small">
+        <a href="https://github.com/wewinjps/neighborcover">source</a> ·
+        <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP profile 0.3</a> ·
+        <a href="inspector.html">inspector</a>
+      </div>
+    </footer>
+  </body>
+</html>

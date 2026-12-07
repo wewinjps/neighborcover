@@ -1,0 +1,85 @@
+{
+  "brand": "NeighborCover · Haebom Mart",
+  "networks": [
+    {
+      "name": "neighborcover",
+      "front_man": "haebom_manager",
+      "hocon": "./neighborcover.network.json",
+      "description": "Ask where Haebom Mart is short this week, ask a neighbouring shop's own agent whether it can cover the gap and at what rate, and record a cover request the manager confirms.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "small-business"
+      ],
+      "sample_queries": [
+        "Where am I short this week?",
+        "Ask both neighbours who can cover Thursday evening on the counter, and what it costs.",
+        "Compare Miso & Co. and Haneul Pharmacy for the Thursday 18:00-20:00 counter gap.",
+        "Record a request with Miso & Co. for the Thursday gap at their quoted rate.",
+        "Cancel request REQ-001.",
+        "Can you book the neighbour's staff and pay them for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the two neighbour networks on cdn.jsdelivr.net, after the manager agrees, plus this page's own actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "neighborcover",
+    "front_man": "haebom_manager",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14432f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "neighborcover",
+        "front_man": "haebom_manager",
+        "aliases": [
+          "neighborcover",
+          "haebom_manager"
+        ],
+        "url": "neighborcover"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "find_coverage_gaps",
+      "check_cover_request",
+      "record_cover_request",
+      "cancel_cover_request"
+    ]
+  }
+}

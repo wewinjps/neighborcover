@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Agentic Web Inspector: fetch any published agent site and check its manifest, network definition, links and CORS in your browser.">
+    <title>Agentic Web Inspector · NeighborCover</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="inspector.js"></script>
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NeighborCover <small>Agentic Web Inspector</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./">Haebom Mart</a>
+        <a href="./#how">How it works</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">A tool shared with the community</p>
+        <h1>Is that site<br>really agentic?</h1>
+        <p class="lede">
+          Paste any site's published network URL — the folder that holds
+          <code>agent-manifest.json</code>, then the network name. This page fetches the
+          public files the way a caller's browser would and reports what it finds, what it
+          cannot check, and why. Nothing is uploaded; the check runs here.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Check a network</h2>
+        <p class="muted">
+          The spec's own rule (§3.2): a peer network is identified by a URL whose last path
+          component is its network name, and its manifest sits on the path before it.
+        </p>
+        <form class="inspector-form" id="inspector-form">
+          <label class="visually-hidden" for="network-url">Network URL</label>
+          <input id="network-url" name="url" type="url" spellcheck="false" inputmode="url"
+                 value="https://cdn.jsdelivr.net/gh/wewinjps/neighborcover-peer@main/miso_and_co">
+          <button class="button" type="submit">Run the checks</button>
+        </form>
+        <p class="muted small">Try this site's own network, <code>https://wewinjps.github.io/neighborcover/neighborcover</code>, or the second neighbour, <code>…/haneul_pharmacy</code>.</p>
+        <div id="report" class="report" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>What this tool checks</h2>
+        <ol class="steps">
+          <li><span class="step-no">01</span><h3>Resolves the site</h3><p>Derives the site base from the URL, fetches <code>agent-manifest.json</code> and finds the exact network name. No exact match is a failure, not a guess.</p></li>
+          <li><span class="step-no">02</span><h3>Reads the manifest</h3><p>Networks, front agent, network definition location, router, peer policy, actions and bridge — the fields a caller needs.</p></li>
+          <li><span class="step-no">03</span><h3>Validates the graph</h3><p>Every callable agent and tool resolves, the front agent exists, and each remote peer's origin is declared in <code>allowed_peers</code>.</p></li>
+          <li><span class="step-no">04</span><h3>Shows the trust surface</h3><p>Which origins it may contact, which files another site reads, and what this check cannot see, such as a bridge that refuses framing.</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span>Agentic Web Inspector · Haebom Studio · no dependencies, runs in your browser</span>
+      <span class="mono small"><a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">MVP profile 0.3</a></span>
+    </footer>
+  </body>
+</html>
