@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "haneul_pharmacy",
+      "front_man": "haneul_shopkeeper",
+      "aliases": [
+        "haneul_pharmacy",
+        "haneul_shopkeeper"
+      ],
+      "url": "haneul_pharmacy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -7,7 +7,7 @@ NeighborCover is an entry for the [Open Agentic Web Challenge](https://cognizant
 - **Live site:** https://wewinjps.github.io/neighborcover/
 - **Inspector tool:** https://wewinjps.github.io/neighborcover/inspector.html
 - **Published network:** `https://wewinjps.github.io/neighborcover/neighborcover`
-- **Peer shops:** `…/neighborcover-peer@main/miso/miso_and_co` and `…/neighborcover-peer@main/haneul/haneul_pharmacy` (served from jsDelivr, a second origin)
+- **Peer shops:** `…/neighborcover@main/peer/miso/miso_and_co` and `…/neighborcover@main/peer/haneul/haneul_pharmacy` (served from jsDelivr, a second origin)
 
 ---
 
@@ -145,7 +145,7 @@ To try the assistant, open **⚙ AI model settings** and add a key from Otari
 OpenAI-compatible router under **Advanced settings**. On localhost the runtime also saves
 the key in a cookie for that host; afterwards choose **Delete setup** and close the tab.
 
-For a local peer, serve `neighborcover-peer/miso` on another host name (for example
+For a local peer, serve `peer/miso` on another host name (for example
 `http://localhost:8081`), add that origin to `allowed_peers` in `agent-manifest.json` and
 to the peer's `bridge/bridge-actions.js` `CALLERS`, and rebuild.
 

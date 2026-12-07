@@ -1,0 +1,78 @@
+{
+  "brand": "Miso & Co. Bakery",
+  "networks": [
+    {
+      "name": "miso_and_co",
+      "front_man": "miso_shopkeeper",
+      "hocon": "./miso_and_co.network.json",
+      "description": "Ask Miso & Co. Bakery whether someone here is free to cover a shift at a neighbouring shop, and what that costs.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "peer-network"
+      ],
+      "sample_queries": [
+        "Who is free on Thursday 18:00-20:00 for counter work, and what does it cost?",
+        "Can you release anyone for stock work on Saturday morning?",
+        "Do you take the booking yourself, or does my shop confirm it?",
+        "What do you never share about your staff?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This shop's network contacts no other origin. It answers from its own published data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "miso_and_co",
+    "front_man": "miso_shopkeeper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a3b1e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "miso_and_co",
+        "front_man": "miso_shopkeeper",
+        "aliases": [
+          "miso_and_co",
+          "miso_shopkeeper"
+        ],
+        "url": "miso_and_co"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "get_availability"
+    ]
+  }
+}

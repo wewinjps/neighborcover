@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "miso_and_co"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

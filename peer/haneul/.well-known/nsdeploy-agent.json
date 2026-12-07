@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "haneul_pharmacy",
+  "front_man": "haneul_shopkeeper",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "haneul_pharmacy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

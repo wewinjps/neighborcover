@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The published agent network of a neighbourhood shop: what it can lend, when, at what rate, and what it never shares.">
+    <title>Shop agent network</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">◍</span>
+        <span><span id="shop-name">Shop</span><small id="shop-kind">neighbour shop</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#availability">Availability</a>
+        <a href="#policy">Policy</a>
+        <a href="#agent">This site's agent</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">A published agent network · NeighborCover peer</p>
+        <h1>We keep our own data.<br>Our agent answers for it.</h1>
+        <p class="lede">
+          This is a shop's own website, not a marketplace profile. Its agent publishes only
+          the free windows of the people this shop is willing to release, at the rate it
+          sets. A neighbouring shop's agent can ask, in its manager's browser, and nothing
+          here books anyone.
+        </p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd id="shop-address">—</dd></div>
+          <div><dt>Hours</dt><dd id="shop-hours">—</dd></div>
+          <div><dt>Publishes</dt><dd>roles · windows · rates</dd></div>
+          <div><dt>Never shares</dt><dd>pay · contracts · customers</dd></div>
+        </dl>
+      </section>
+
+      <section id="availability" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>The next seven days, as published</h2>
+            <p class="muted">This is what another shop's agent reads through <code>get_availability</code>. Nothing else about our people is in it.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Day</th><th>Free windows</th><th>Roles</th><th>Rate</th></tr></thead>
+            <tbody id="availability-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="policy" class="panel">
+        <h2>What our agent will and will not say</h2>
+        <div class="wire-grid">
+          <div>
+            <h3>Holds</h3>
+            <p id="hold-policy">—</p>
+          </div>
+          <div>
+            <h3>Privacy</h3>
+            <p id="privacy-policy">—</p>
+          </div>
+          <div>
+            <h3>Limits</h3>
+            <p id="limit-policy">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="agent" class="assistant">
+        <div>
+          <h2>Ask this shop's agent</h2>
+          <p>
+            This shop's own network, running in your browser. Ask who is free for a window
+            and what it costs. The same network is what a neighbouring shop's agent calls
+            when its manager asks for cover.
+          </p>
+          <p class="assistant-note">
+            Your messages and this page's data go to the LLM provider you choose below.
+            Nothing here books a person or moves money.
+          </p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The page still works.</p>
+        </div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span>NeighborCover peer · sample data · Haebom Studio</span>
+      <span class="mono small"><a href="agent-manifest.json">agent-manifest.json</a> · <a href="links.json">links.json</a></span>
+    </footer>
+  </body>
+</html>

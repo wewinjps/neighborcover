@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "miso_and_co",
+      "front_man": "miso_shopkeeper",
+      "aliases": [
+        "miso_and_co",
+        "miso_shopkeeper"
+      ],
+      "url": "miso_and_co"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

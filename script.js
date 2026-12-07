@@ -39,8 +39,8 @@ export const NEIGHBORS = [
     name: "Miso & Co. Bakery",
     distance: "120 m away",
     network:
-      "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover-peer@main/miso_and_co",
-    page: "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover-peer@main/",
+      "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/miso/miso_and_co",
+    page: "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/miso/",
     lends: ["counter", "stock"],
     shares: ["roles they can lend", "free windows for the next 7 days", "their hourly rate", "their hold policy"],
     withholds: ["staff pay and contracts", "customer orders", "supplier terms"],
@@ -50,8 +50,8 @@ export const NEIGHBORS = [
     name: "Haneul Pharmacy",
     distance: "260 m away",
     network:
-      "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover-peer@main/haneul_pharmacy",
-    page: "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover-peer@main/",
+      "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/haneul/haneul_pharmacy",
+    page: "https://cdn.jsdelivr.net/gh/wewinjps/neighborcover@main/peer/haneul/",
     lends: ["counter"],
     shares: ["roles they can lend", "free windows for the next 7 days", "their hourly rate", "their hold policy"],
     withholds: ["prescription data", "staff pay and contracts", "supplier terms"],
